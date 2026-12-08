@@ -4,6 +4,10 @@ APP         := $(BUILD_DIR)/$(APP_NAME).app
 INSTALL_DIR := $(HOME)/Applications
 CONFIG      ?= release
 SWIFT_FLAGS ?=
+# Debug builds use their own scratch path, so the release build never picks up
+# objects compiled with GAMEOVER_DEBUG.
+SCRATCH     ?= .build
+SWIFT_BUILD  = swift build -c $(CONFIG) --scratch-path $(SCRATCH) $(SWIFT_FLAGS)
 
 .PHONY: all app debug run run-debug install assets clean
 
@@ -11,17 +15,17 @@ all: app
 
 ## Build build/GameOver.app
 app:
-	swift build -c $(CONFIG) $(SWIFT_FLAGS)
+	$(SWIFT_BUILD)
 	rm -rf $(APP)
 	mkdir -p $(APP)/Contents/MacOS $(APP)/Contents/Resources
-	cp "$$(swift build -c $(CONFIG) $(SWIFT_FLAGS) --show-bin-path)/$(APP_NAME)" $(APP)/Contents/MacOS/
+	cp "$$($(SWIFT_BUILD) --show-bin-path)/$(APP_NAME)" $(APP)/Contents/MacOS/
 	cp Resources/Info.plist $(APP)/Contents/
 	cp Resources/AppIcon.icns Resources/invader.wav $(APP)/Contents/Resources/
 	codesign --force --sign - $(APP)
 
 ## Build with minutes counted as seconds and the warning 10 seconds before the end
 debug:
-	$(MAKE) app CONFIG=debug SWIFT_FLAGS="-Xswiftc -DGAMEOVER_DEBUG"
+	$(MAKE) app CONFIG=debug SCRATCH=.build-debug SWIFT_FLAGS="-Xswiftc -DGAMEOVER_DEBUG"
 
 run: app
 	open $(APP)
@@ -45,4 +49,4 @@ assets:
 	iconutil -c icns $(BUILD_DIR)/AppIcon.iconset -o Resources/AppIcon.icns
 
 clean:
-	rm -rf .build $(BUILD_DIR)
+	rm -rf .build .build-debug $(BUILD_DIR)

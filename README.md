@@ -43,7 +43,7 @@ To start GameOver automatically, add it under System Settings › General › Lo
 make run-debug
 ```
 
-Enter `20` and start: the timer runs 20 seconds, plays the sound at 10 seconds left, and locks the screen at 0. Run `make install` (or `make`) afterwards to get the normal build back.
+Enter `20` and start: the timer runs 20 seconds, plays the sound at 10 seconds left, and locks the screen at 0. The panel shows a red "DEBUG build" note so you can tell it apart. Run `make install` (or `make`) afterwards to get the normal build back.
 
 ## Customizing
 

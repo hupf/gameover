@@ -36,6 +36,12 @@ struct ControlPanel: View {
                 }
             }
 
+            #if GAMEOVER_DEBUG
+            Text("DEBUG build: minutes count as seconds")
+                .font(.caption)
+                .foregroundStyle(.red)
+            #endif
+
             if timer.state == .idle {
                 HStack {
                     TextField("Minutes", value: $minutes, format: .number)
