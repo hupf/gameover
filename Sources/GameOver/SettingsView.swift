@@ -6,8 +6,9 @@ struct SettingsView: View {
     private static let repositoryURL = URL(string: "https://github.com/hupf/gameover")!
     private static let licenseURL = URL(string: "https://github.com/hupf/gameover/blob/main/LICENSE")!
 
+    /// Full `git describe` version written by the Makefile, e.g. "1.2.0" or "1.2.0-3-gabc1234".
     private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
+        Bundle.main.object(forInfoDictionaryKey: "GameOverVersion") as? String ?? "dev"
     }
 
     var body: some View {
