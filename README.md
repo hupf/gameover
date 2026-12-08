@@ -18,7 +18,7 @@ While no timer runs, the menu bar shows a pixelated invader with X eyes. While a
 
 ## Install
 
-GameOver requires macOS 14 (Sonoma) or later.
+GameOver requires a Mac with Apple Silicon and macOS 14 (Sonoma) or later.
 
 1. Download `GameOver-<version>.zip` from the [releases page](https://github.com/hupf/gameover/releases).
 2. Unzip it and move `GameOver.app` to your Applications folder.
