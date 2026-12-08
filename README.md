@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" width="128" height="128" alt="GameOver icon: a pixelated invader with X eyes">
+</p>
+
 # GameOver
 
 A tiny macOS menu bar timer that ends the gaming session for you:
@@ -13,7 +17,7 @@ While no timer runs, the menu bar shows a pixelated invader with X eyes. While a
 - macOS 14 (Sonoma) or later
 - Apple Command Line Tools (`xcode-select --install`). Xcode is not needed.
 
-## Lock screen setting (important)
+## ⚠️ Lock screen setting
 
 GameOver locks the screen by running `pmset displaysleepnow`, which only turns the display off. macOS only asks for the password afterwards if this is set:
 
@@ -32,7 +36,7 @@ The app is built with Swift Package Manager (`swift build`). SwiftPM compiles th
 | `make install` | Builds and copies the app to `~/Applications` (quits a running instance first)  |
 | `make debug`   | Builds a test version: minutes count as seconds, the warning comes at 10 s      |
 | `make run-debug` | Builds and launches the test version                                          |
-| `make assets`  | Regenerates `Resources/AppIcon.icns` and `Resources/invader.wav`                |
+| `make assets`  | Regenerates the app icon, the warning sound and `docs/icon.png`                 |
 | `make clean`   | Removes all build output                                                        |
 
 To start GameOver automatically, open **Settings…** in the GameOver panel and turn on "Start GameOver at login". The login item points to the app's current location, so run `make install` first and enable it from `~/Applications/GameOver.app`.

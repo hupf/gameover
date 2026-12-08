@@ -40,13 +40,15 @@ install: app
 	rm -rf $(INSTALL_DIR)/$(APP_NAME).app
 	cp -R $(APP) $(INSTALL_DIR)/
 
-## Regenerate Resources/AppIcon.icns and Resources/invader.wav
+## Regenerate Resources/AppIcon.icns, Resources/invader.wav and docs/icon.png
 assets:
 	mkdir -p $(BUILD_DIR)
 	swiftc -O -o $(BUILD_DIR)/make-assets Scripts/MakeAssets/main.swift Sources/GameOver/InvaderPixels.swift
 	rm -rf $(BUILD_DIR)/AppIcon.iconset
 	$(BUILD_DIR)/make-assets $(BUILD_DIR)/AppIcon.iconset Resources/invader.wav
 	iconutil -c icns $(BUILD_DIR)/AppIcon.iconset -o Resources/AppIcon.icns
+	mkdir -p docs
+	cp $(BUILD_DIR)/AppIcon.iconset/icon_128x128@2x.png docs/icon.png
 
 clean:
 	rm -rf .build .build-debug $(BUILD_DIR)
