@@ -12,6 +12,10 @@ A tiny macOS menu bar timer that ends the gaming session for you:
 
 While no timer runs, the menu bar shows a pixelated invader with X eyes. While a timer runs, it shows the remaining time (`42:17`), or `⏸ 42:17` when paused. Click it to start, pause, resume or stop (cancel) the timer.
 
+<p align="center">
+  <img src="docs/screenshot.avif" width="368" alt="GameOver panel opened from the menu bar, with a 45 minute duration and Start, Settings and Quit buttons">
+</p>
+
 ## Requirements
 
 - macOS 14 (Sonoma) or later
