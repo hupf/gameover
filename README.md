@@ -1,0 +1,59 @@
+# GameOver
+
+A tiny macOS menu bar timer that ends the gaming session for you:
+
+- Set a timer in minutes (the last used duration is remembered).
+- Five minutes before the end, it plays a Space Invaders–style warning sound.
+- When the time is up, it turns off the display and locks the screen.
+
+While no timer runs, the menu bar shows a pixelated invader with X eyes. While a timer runs, it shows the remaining time (`42:17`), or `⏸ 42:17` when paused. Click it to start, pause, resume or stop (cancel) the timer.
+
+## Requirements
+
+- macOS 14 (Sonoma) or later
+- Apple Command Line Tools (`xcode-select --install`). Xcode is not needed.
+
+## Lock screen setting (important)
+
+GameOver locks the screen by running `pmset displaysleepnow`, which only turns the display off. macOS only asks for the password afterwards if this is set:
+
+**System Settings › Lock Screen › "Require password after screen saver begins or display is turned off" → Immediately**
+
+With any other value, the display just goes dark and wakes up again without a password.
+
+## Build and install
+
+The app is built with Swift Package Manager (`swift build`). SwiftPM compiles the binary but can't create a `.app` bundle, so a `Makefile` does the bundling (binary, `Info.plist`, icon and sound) and signs the app ad hoc for local use.
+
+| Command        | What it does                                                                    |
+| -------------- | ------------------------------------------------------------------------------- |
+| `make`         | Builds `build/GameOver.app`                                                     |
+| `make run`     | Builds and launches the app                                                     |
+| `make install` | Builds and copies the app to `~/Applications` (quits a running instance first)  |
+| `make debug`   | Builds a test version: minutes count as seconds, the warning comes at 10 s      |
+| `make run-debug` | Builds and launches the test version                                          |
+| `make assets`  | Regenerates `Resources/AppIcon.icns` and `Resources/invader.wav`                |
+| `make clean`   | Removes all build output                                                        |
+
+To start GameOver automatically, add it under System Settings › General › Login Items.
+
+## Testing the full cycle quickly
+
+```sh
+make run-debug
+```
+
+Enter `20` and start: the timer runs 20 seconds, plays the sound at 10 seconds left, and locks the screen at 0. Run `make install` (or `make`) afterwards to get the normal build back.
+
+## Customizing
+
+- **Sound:** replace `Resources/invader.wav` with any WAV file (keep the name) and rebuild. The default sound is synthesized by `Scripts/MakeAssets/main.swift`; it's an homage to the arcade sounds, not the original samples.
+- **Invader:** the pixel art lives in `Sources/GameOver/InvaderPixels.swift`. After editing it, run `make assets` to update the app icon too.
+
+## Fullscreen games
+
+In fullscreen games (including Windows games in CrossOver), the menu bar is hidden, but the timer keeps running. The warning sound plays over the game audio, and the lock works as usual. The game itself keeps running behind the lock screen.
+
+## License
+
+Copyright 2026 Mathis Hofer. Licensed under the [Apache License 2.0](LICENSE).

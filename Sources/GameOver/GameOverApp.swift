@@ -1,0 +1,75 @@
+import SwiftUI
+
+@main
+struct GameOverApp: App {
+    private let timer = TimerModel()
+
+    var body: some Scene {
+        MenuBarExtra {
+            ControlPanel(timer: timer)
+        } label: {
+            switch timer.state {
+            case .idle:
+                Image(nsImage: InvaderIcon.menuBar)
+            case .running:
+                Text(timer.remainingText).monospacedDigit()
+            case .paused:
+                Text("⏸ \(timer.remainingText)").monospacedDigit()
+            }
+        }
+        .menuBarExtraStyle(.window)
+    }
+}
+
+struct ControlPanel: View {
+    let timer: TimerModel
+    @AppStorage("lastMinutes") private var minutes = 45
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Image(nsImage: InvaderIcon.menuBar)
+                Text("GameOver").font(.headline)
+                Spacer()
+                if timer.state != .idle {
+                    Text(timer.remainingText).monospacedDigit()
+                }
+            }
+
+            if timer.state == .idle {
+                HStack {
+                    TextField("Minutes", value: $minutes, format: .number)
+                        .frame(width: 56)
+                        .multilineTextAlignment(.trailing)
+                        .onSubmit(start)
+                    Stepper("Minutes", value: $minutes, in: 1...999).labelsHidden()
+                    Text("minutes")
+                    Spacer()
+                    Button("Start", action: start).keyboardShortcut(.defaultAction)
+                }
+            } else {
+                HStack {
+                    if timer.state == .paused {
+                        Button("Resume", action: timer.resume).keyboardShortcut(.defaultAction)
+                    } else {
+                        Button("Pause", action: timer.pause).keyboardShortcut(.defaultAction)
+                    }
+                    Button("Stop", action: timer.stop)
+                }
+            }
+
+            Divider()
+
+            Button("Quit GameOver") { NSApp.terminate(nil) }
+                .keyboardShortcut("q")
+        }
+        .padding()
+        .frame(width: 280)
+    }
+
+    private func start() {
+        minutes = min(max(minutes, 1), 999)
+        timer.start(minutes: minutes)
+        NSApp.keyWindow?.close()
+    }
+}
