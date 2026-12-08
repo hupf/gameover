@@ -35,7 +35,7 @@ The app is built with Swift Package Manager (`swift build`). SwiftPM compiles th
 | `make assets`  | Regenerates `Resources/AppIcon.icns` and `Resources/invader.wav`                |
 | `make clean`   | Removes all build output                                                        |
 
-To start GameOver automatically, add it under System Settings › General › Login Items.
+To start GameOver automatically, open **Settings…** in the GameOver panel and turn on "Start GameOver at login". The login item points to the app's current location, so run `make install` first and enable it from `~/Applications/GameOver.app`.
 
 ## Testing the full cycle quickly
 

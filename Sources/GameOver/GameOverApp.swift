@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct GameOverApp: App {
     private let timer = TimerModel()
+    private let launchAtLogin = LaunchAtLogin()
 
     var body: some Scene {
         MenuBarExtra {
@@ -18,12 +19,17 @@ struct GameOverApp: App {
             }
         }
         .menuBarExtraStyle(.window)
+
+        Settings {
+            SettingsView(launchAtLogin: launchAtLogin)
+        }
     }
 }
 
 struct ControlPanel: View {
     let timer: TimerModel
     @AppStorage("lastMinutes") private var minutes = 45
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -66,8 +72,13 @@ struct ControlPanel: View {
 
             Divider()
 
-            Button("Quit GameOver") { NSApp.terminate(nil) }
-                .keyboardShortcut("q")
+            HStack {
+                Button("Settings…", action: showSettings)
+                    .keyboardShortcut(",")
+                Spacer()
+                Button("Quit GameOver") { NSApp.terminate(nil) }
+                    .keyboardShortcut("q")
+            }
         }
         .padding()
         .frame(width: 280)
@@ -77,5 +88,13 @@ struct ControlPanel: View {
         minutes = min(max(minutes, 1), 999)
         timer.start(minutes: minutes)
         NSApp.keyWindow?.close()
+    }
+
+    private func showSettings() {
+        NSApp.keyWindow?.close()
+        // As a menu bar app (no Dock icon) GameOver isn't active by default,
+        // so the settings window would open behind other apps.
+        NSApp.activate(ignoringOtherApps: true)
+        openSettings()
     }
 }
